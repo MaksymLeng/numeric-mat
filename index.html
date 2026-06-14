@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numeric Math Theory Drill</title>
+  <link rel="stylesheet" href="src/styles.css?v=1" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">NMPAMS / teória</p>
+        <h1>Numerická matematika — Theory Drill</h1>
+        <p class="subtitle">Тренажёр по фоткам: численные методы, вероятность и статистика. Главный режим — <b>вписывание формул</b>: сначала пишешь сам, потом сверяешь с ответом и коротким объяснением.</p>
+      </div>
+      <div class="badge"><span id="totalBadge">0</span> вопросов</div>
+    </header>
+
+    <section class="toolbar" aria-label="Фильтры">
+      <input id="search" placeholder="Поиск: Newton, Simpson, binomické, E(X)..." />
+      <select id="topicFilter"></select>
+      <select id="sourceFilter"></select>
+      <select id="typeFilter">
+        <option value="all">Все типы</option>
+        <option value="fill">Вписывание</option>
+        <option value="choice">Выбор ответа</option>
+      </select>
+      <button class="ghost" id="shuffleBtn">Перемешать</button>
+      <button class="ghost" id="resetBtn">Сброс</button>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-mode="cards">Карточки</button>
+      <button class="tab" data-mode="practice">Вписывание</button>
+      <button class="tab" data-mode="list">Список</button>
+    </nav>
+
+    <section class="stats">
+      <div class="stat"><b id="shownStat">0</b><span>показано</span></div>
+      <div class="stat"><b id="knownStat">0</b><span>знаю</span></div>
+      <div class="stat"><b id="repeatStat">0</b><span>повторить</span></div>
+      <div class="stat"><b id="currentStat">0/0</b><span>текущий</span></div>
+    </section>
+
+    <main id="cardsMode" class="cardShell">
+      <section class="card bigCard">
+        <div class="meta" id="cardMeta"></div>
+        <h2 id="cardQuestion" class="question"></h2>
+        <div id="cardChoiceOptions" class="options hide"></div>
+        <div id="cardAnswer" class="answerBox hide"></div>
+      </section>
+      <aside class="side">
+        <h3>Как тренить</h3>
+        <p class="small">1) Прочитай словацкий вопрос. 2) Вспомни формулу. 3) Открой ответ. 4) Отметь «Знаю» или «Повторить».</p>
+        <div class="progress"><div class="bar" id="progressBar"></div></div>
+        <div class="row"><button id="prevBtn">← Назад</button><button class="primary" id="flipBtn">Показать</button><button id="nextBtn">Дальше →</button></div>
+        <div class="row"><button class="good" id="knownBtn">Знаю</button><button class="bad" id="repeatBtn">Повторить</button></div>
+        <p class="small keys">Клавиши: <span class="kbd">←</span>/<span class="kbd">→</span>, <span class="kbd">Space</span>.</p>
+      </aside>
+    </main>
+
+    <main id="practiceMode" class="hide">
+      <section class="card practiceCard">
+        <div class="meta" id="practiceMeta"></div>
+        <h2 id="practiceQuestion" class="question"></h2>
+        <div id="practiceInputWrap">
+          <textarea id="answerInput" rows="4" placeholder="Впиши формулу/ответ тут. Например: F(x2)-F(x1)"></textarea>
+        </div>
+        <div id="practiceOptions" class="options hide"></div>
+        <div class="row"><button id="practicePrev">← Назад</button><button class="primary" id="checkBtn">Проверить</button><button id="revealBtn">Показать</button><button id="practiceNext">Дальше →</button></div>
+        <div id="practiceResult" class="answerBox hide"></div>
+      </section>
+    </main>
+
+    <main id="listMode" class="hide"><div id="list" class="list"></div></main>
+
+    <footer>
+      Автономный статический сайт. Автопроверка формул мягкая: если записал эквивалентно, но сайт не угадал — смотри правильный ответ и жми «Знаю». Фото местами мыльные, поэтому спорные места помечены объяснениями.
+    </footer>
+  </div>
+  <script src="data/questions.js?v=1"></script>
+  <script src="src/app.js?v=1"></script>
+</body>
+</html>
