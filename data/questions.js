@@ -809,5 +809,212 @@ window.QUESTIONS = [
       ]
     ],
     "explain": "Elementárny jav má jeden výsledok. Zložený jav obsahuje viac elementárnych výsledkov."
+  },
+  {
+    "id": "simple-iteration-stopping-criterion",
+    "type": "choice",
+    "source": "Foto A8 Q1",
+    "topic": "Numerické metódy",
+    "question": "Aké zastavovacie kritérium by ste použili pri metóde prostej iterácie na riešenie nelineárnej rovnice f(x)=0 s presnosťou ε>0, kde cₖ je k-ta aproximácia koreňa c na intervale separácie (a,b)?",
+    "options": [
+      "f′(cₖ)·f″(cₖ)<ε",
+      "|bₖ−aₖ|<2ε",
+      "f(b)·f(a)<0",
+      "f(cₖ−ε)·f(cₖ+ε)<0"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Ak sa hodnoty funkcie v bodoch cₖ−ε a cₖ+ε líšia znamienkom, koreň leží v ε-okolí aproximácie cₖ."
+  },
+  {
+    "id": "regula-falsi-convergence",
+    "type": "choice",
+    "source": "Foto A8 Q2",
+    "topic": "Numerické metódy",
+    "question": "Rozhodnite, ktoré z tvrdení je pravdivé: Metóda Regula-falsi na riešenie nelineárnych rovníc s jednou neznámou f(x)=0 na intervale separácie (a,b) ...",
+    "options": [
+      "vždy konverguje ku koreňu c∈(a,b)",
+      "môže divergovať",
+      "diverguje, ak funkcia f má na (a,b) lokálne minimum",
+      "konverguje ku koreňu c∈(a,b), ak je f nepárna"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Na intervale separácie so zmenou znamienka a spojitosťou metóda regula falsi zachováva koreň v intervale a konverguje k nemu."
+  },
+  {
+    "id": "column-diagonally-dominant-matrix",
+    "type": "fill",
+    "source": "Foto A8 Q3",
+    "topic": "Numerické metódy",
+    "question": "Doplňte definíciu: Maticu A nazývame ..., ak je splnená podmienka Σ_{i=1,i≠j}^{n}|aᵢⱼ| < |aⱼⱼ|, ∀j=1,2,...,n.",
+    "answer": "stĺpcovo diagonálne dominantná",
+    "aliases": [
+      "stlpcovo diagonalne dominantna",
+      "stĺpcovo dominantná",
+      "stĺpcovo diagonálne dominantnú"
+    ],
+    "contains": [
+      [
+        "stlpc",
+        "diagonal",
+        "dominant"
+      ],
+      [
+        "stĺpc",
+        "diagon",
+        "dominant"
+      ]
+    ],
+    "explain": "Pre pevné j sa sčítajú prvky v j-tom stĺpci mimo diagonály, preto ide o stĺpcovú diagonálnu dominanciu."
+  },
+  {
+    "id": "absolute-error-difference-digits",
+    "type": "choice",
+    "source": "Foto A8 Q4",
+    "topic": "Numerické metódy",
+    "question": "Ak máme reálne čísla x a y a ich aproximácie x^(d₁) a y^(d₂), kde d₁=3 a d₂=1, potom pre odhad absolútnej chyby rozdielu (x^(d₁)−y^(d₂)) platí:",
+    "options": [
+      "ER(x^(d₁)−y^(d₂)) ≤ 0,0495",
+      "ER(x^(d₁)−y^(d₂)) ≤ 1/2·10⁻⁴",
+      "ER(x^(d₁)−y^(d₂)) ≤ 0,0505",
+      "ER(x^(d₁)−y^(d₂)) ≤ 0,099"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Chyba rozdielu sa odhaduje súčtom chýb: 0,5·10⁻³ + 0,5·10⁻¹ = 0,0005 + 0,05 = 0,0505."
+  },
+  {
+    "id": "banach-fixed-point-error-estimate",
+    "type": "fill",
+    "source": "Foto A8 Q5",
+    "topic": "Numerické metódy",
+    "question": "Doplňte tvrdenie: Pre kontraktívne zobrazenie g:P→P z Banachovej vety o pevnom bode s konštantou ..., platí odhad ρ(x*,xₖ) ≤ λᵏ/(1−λ) · ρ(x₀,x₁).",
+    "answer": "λ∈(0,1)",
+    "aliases": [
+      "lambda in (0,1)",
+      "λ ∈ (0,1)",
+      "0<λ<1",
+      "lambda∈(0,1)"
+    ],
+    "contains": [
+      [
+        "lambda",
+        "0",
+        "1"
+      ],
+      [
+        "λ",
+        "0",
+        "1"
+      ]
+    ],
+    "explain": "Kontraktívne zobrazenie má Lipschitzovu/kontrakčnú konštantu λ menšiu ako 1 a väčšiu alebo rovnú 0; v teste je doplnené λ∈(0,1)."
+  },
+  {
+    "id": "newton-error-estimate-m1",
+    "type": "choice",
+    "source": "Foto A8 Q6",
+    "topic": "Numerické metódy",
+    "question": "Pre odhad chyby k-tej aproximácie x^(k) koreňa c rovnice f(x)=0 získanej Newtonovou metódou na intervale separácie I=(a,b) platí |c−x^(k)| ≤ |f(x^(k))|/m₁, kde:",
+    "options": [
+      "m₁ = min_{x∈I}|f′(x)|",
+      "f′(a)·f′(b)<0",
+      "|f′(x)|<0 pre všetky x∈(a,b)",
+      "0<m₁≤|f′(x)| pre všetky x∈I"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explain": "m₁ je kladná dolná hranica pre |f′(x)| na intervale I; typicky m₁ = min_{x∈I}|f′(x)|, teda 0<m₁≤|f′(x)| pre všetky x∈I."
+  },
+  {
+    "id": "same-sign-root-statement-truefalse",
+    "type": "choice",
+    "source": "Foto A8 Q7",
+    "topic": "Numerické metódy",
+    "question": "Rozhodnite, či tvrdenie je pravdivé: Ak je f spojitá na (a,b)⊆D(f) a súčasne f(a)·f(b)>0, potom na intervale (a,b) existuje aspoň jeden koreň rovnice f(x)=0, alebo v danom intervale nie je žiaden koreň.",
+    "options": [
+      "ÁNO",
+      "NIE"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Podľa označenia na fotke je správne NIE. Praktická poučka: pri f(a)·f(b)>0 nevieme koreň garantovať; môže byť 0 alebo párny počet koreňov."
+  },
+  {
+    "id": "newton-convex-required-truefalse",
+    "type": "choice",
+    "source": "Foto A8 Q8",
+    "topic": "Numerické metódy",
+    "question": "Rozhodnite, či tvrdenie je pravdivé: Newtonova metóda na riešenie nelineárnej rovnice f(x)=0 vyžaduje na vstupe rýdzo konvexnú funkciu f na intervale separácie (a,b).",
+    "options": [
+      "ÁNO",
+      "NIE"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Newtonova metóda potrebuje vhodný počiatočný bod a derivovateľnosť; rýdza konvexnosť nie je všeobecná nutná podmienka."
+  },
+  {
+    "id": "newton-divergence-situation",
+    "type": "fill",
+    "source": "Foto A8 Q9",
+    "topic": "Numerické metódy",
+    "question": "Popíšte situáciu, keď Newtonova metóda bude divergovať na intervale separácie.",
+    "answer": "Divergovať môže pri nevhodne zvolenom x₀, pri oscilovaní iterácií, pri inflexnom bode alebo pri lokálnom minime/maxime, kde tangenty vedú mimo koreňa/intervalu.",
+    "aliases": [
+      "nevhodny x0, oscilacia, inflexny bod, lokalne minimum alebo maximum",
+      "nespravne zvoleny pociatocny bod"
+    ],
+    "contains": [
+      [
+        "x0"
+      ],
+      [
+        "inflex"
+      ],
+      [
+        "minimum"
+      ],
+      [
+        "maximum"
+      ],
+      [
+        "oscil"
+      ]
+    ],
+    "explain": "Newtonova metóda je citlivá na počiatočný bod. Ak tangenta posiela ďalšiu iteráciu preč od koreňa alebo iterácie oscilujú, metóda nemusí konvergovať."
+  },
+  {
+    "id": "roots-line-minus-exponential",
+    "type": "fill",
+    "source": "Foto A8 Q10",
+    "topic": "Numerické metódy",
+    "question": "Koľko koreňov môže mať rovnica (ax+b)−c·eˣ=0, kde a≠0 a c≠0?",
+    "answer": "Môže mať 0, 1 alebo 2 korene; najviac 2.",
+    "aliases": [
+      "0,1 alebo 2",
+      "najviac 2 korene",
+      "dva, jeden alebo ziadny"
+    ],
+    "contains": [
+      [
+        "0",
+        "1",
+        "2"
+      ],
+      [
+        "najviac",
+        "2"
+      ]
+    ],
+    "explain": "Rovnicu možno chápať ako priesečníky priamky ax+b a exponenciály c·eˣ. Priamka a exponenciála sa môžu nepretínať, dotýkať sa alebo pretínať v dvoch bodoch."
   }
 ];
