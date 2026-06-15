@@ -1,11 +1,13 @@
 (()=>{
 const questions = window.QUESTIONS || [];
+const questionIds=new Set(questions.map(q=>q.id));
 const STORAGE_PROGRESS='numericTheoryProgress_v1';
 const STORAGE_ORDER='numericTheoryOrder_v1';
-const state={mode:'cards',index:0,flipped:false,selected:new Set(),checked:false,progress:safeParse(STORAGE_PROGRESS),order:questions.map((_,i)=>i)};
+const state={mode:'cards',index:0,flipped:false,selected:new Set(),checked:false,progress:cleanProgress(safeParse(STORAGE_PROGRESS)),order:questions.map((_,i)=>i)};
 const letters='abcdefghijklmnopqrstuvwxyz'.split('');
 function $(id){return document.getElementById(id)}
 function safeParse(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{localStorage.removeItem(key);return {}}}
+function cleanProgress(progress){const cleaned={}; for(const [id,v] of Object.entries(progress||{})){if(questionIds.has(id)&&(v==='known'||v==='repeat'))cleaned[id]=v} if(JSON.stringify(cleaned)!==JSON.stringify(progress||{}))localStorage.setItem(STORAGE_PROGRESS,JSON.stringify(cleaned)); return cleaned}
 function saveProgress(){localStorage.setItem(STORAGE_PROGRESS,JSON.stringify(state.progress))}
 function esc(s){return String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[×·⋅]/g,'*').replace(/[−–—]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/λ/g,'lambda').replace(/μ/g,'mu').replace(/σ/g,'sigma').replace(/∞/g,'inf').replace(/ε/g,'eps').replace(/₂/g,'2').replace(/₁/g,'1').replace(/[{}\s_]/g,'').replace(/\s+/g,'').replace(/∪/g,'u').replace(/∩/g,'n')}
@@ -33,7 +35,7 @@ function answerHtml(q,cls='good',title='Odpoveď'){
   return `<div class="answerTitle">${esc(title)}</div><span class="formula">${esc(shown)}</span>${options}<div class="small">${esc(q.explain||'')}</div>`
 }
 function optionHtml(q,selected=new Set(),showCorrect=false,clickable=true){return (q.options||[]).map((o,i)=>{const isSel=selected.has(i), isOk=(q.answer||[]).includes(i); let cls='option'; if(isSel)cls+=' selected'; if(showCorrect&&isOk)cls+=isSel?' correct':' missed'; if(showCorrect&&isSel&&!isOk)cls+=' wrong'; const tag=clickable?'button':'div'; return `<${tag} class="${cls}" data-opt="${i}"><span class="letter">${letters[i]}</span><span>${esc(o)}</span></${tag}>`}).join('')}
-function renderStats(){const arr=filtered(), vals=Object.values(state.progress); $('totalBadge').textContent=questions.length; $('shownStat').textContent=arr.length; $('knownStat').textContent=vals.filter(v=>v==='known').length; $('repeatStat').textContent=vals.filter(v=>v==='repeat').length; $('currentStat').textContent=arr.length?`${state.index+1}/${arr.length}`:'0/0'; $('progressBar').style.width=arr.length?`${((state.index+1)/arr.length)*100}%`:'0%'}
+function renderStats(){const arr=filtered(), vals=arr.map(i=>state.progress[questions[i].id]); $('totalBadge').textContent=questions.length; $('shownStat').textContent=arr.length; $('knownStat').textContent=vals.filter(v=>v==='known').length; $('repeatStat').textContent=vals.filter(v=>v==='repeat').length; $('currentStat').textContent=arr.length?`${state.index+1}/${arr.length}`:'0/0'; $('progressBar').style.width=arr.length?`${((state.index+1)/arr.length)*100}%`:'0%'}
 function renderCards(){renderStats(); const q=current(); if(!q){$('cardQuestion').textContent='Nič sa nenašlo'; $('cardMeta').innerHTML=''; return} $('cardMeta').innerHTML=meta(q); $('cardQuestion').textContent=q.question; $('cardChoiceOptions').classList.toggle('hide', q.type!=='choice'); $('cardChoiceOptions').innerHTML=q.type==='choice'?optionHtml(q,state.flipped?new Set(q.answer):new Set(),state.flipped,false):''; $('cardAnswer').innerHTML=answerHtml(q,'good','Správna odpoveď'); $('cardAnswer').className='answerBox good'+(state.flipped?'':' hide'); $('flipBtn').textContent=state.flipped?'Skryť':'Zobraziť'}
 function bindPracticeOptions(q){document.querySelectorAll('#practiceOptions .option').forEach(btn=>btn.onclick=()=>{if(state.checked)return; const i=Number(btn.dataset.opt); if(q.answer.length>1){state.selected.has(i)?state.selected.delete(i):state.selected.add(i)}else{state.selected=new Set([i])} renderPracticeOptions(q,false)})}
 function renderPracticeOptions(q,show=false){$('practiceOptions').innerHTML=optionHtml(q,state.selected,show,true); bindPracticeOptions(q)}
@@ -47,11 +49,12 @@ function render(){document.querySelectorAll('main').forEach(m=>m.classList.add('
 function move(delta){const arr=filtered(); if(!arr.length)return; state.index=(state.index+delta+arr.length)%arr.length; state.flipped=false; render()}
 function mark(v){const q=current(); if(!q)return; state.progress[q.id]=v; saveProgress(); renderStats(); if(v==='known')move(1); else renderCards()}
 function shuffle(){for(let i=state.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [state.order[i],state.order[j]]=[state.order[j],state.order[i]]} state.index=0; state.flipped=false; render()}
+function resetAll(){state.progress={}; localStorage.removeItem(STORAGE_PROGRESS); localStorage.removeItem(STORAGE_ORDER); state.order=questions.map((_,i)=>i); state.index=0; state.flipped=false; state.selected=new Set(); state.checked=false; $('search').value=''; $('topicFilter').value='all'; $('sourceFilter').value='all'; $('typeFilter').value='all'; render()}
 ['search','topicFilter','sourceFilter','typeFilter'].forEach(id=>$(id).addEventListener('input',()=>{state.index=0;state.flipped=false;render()}));
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;state.flipped=false;render()});
 $('prevBtn').onclick=()=>move(-1); $('nextBtn').onclick=()=>move(1); $('flipBtn').onclick=()=>{state.flipped=!state.flipped;renderCards()}; $('knownBtn').onclick=()=>mark('known'); $('repeatBtn').onclick=()=>mark('repeat');
 $('practicePrev').onclick=()=>move(-1); $('practiceNext').onclick=()=>move(1); $('checkBtn').onclick=checkPractice; $('revealBtn').onclick=revealPractice;
-$('shuffleBtn').onclick=shuffle; $('resetBtn').onclick=()=>{if(confirm('Resetovať progres?')){state.progress={};saveProgress();render()}};
+$('shuffleBtn').onclick=shuffle; $('resetBtn').onclick=()=>{if(confirm('Resetovať progres, filtre a poradie?'))resetAll()};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return; if(e.key==='ArrowRight')move(1); if(e.key==='ArrowLeft')move(-1); if(e.key===' '&&state.mode==='cards'){e.preventDefault();state.flipped=!state.flipped;renderCards()}});
 renderSelects(); render();
 })();
