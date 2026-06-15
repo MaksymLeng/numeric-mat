@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="sk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,35 +12,35 @@
       <div>
         <p class="eyebrow">NMPAMS / teória</p>
         <h1>Numerická matematika — Theory Drill</h1>
-        <p class="subtitle">Тренажёр по фоткам: численные методы, вероятность и статистика. Главный режим — <b>вписывание формул</b>: сначала пишешь сам, потом сверяешь с ответом и коротким объяснением.</p>
+        <p class="subtitle">Trenažér z fotiek: numerické metódy, pravdepodobnosť a štatistika. Hlavný režim — <b>dopĺňanie vzorcov</b>: najprv odpovieš sám, potom porovnáš s odpoveďou a krátkym vysvetlením.</p>
       </div>
-      <div class="badge"><span id="totalBadge">0</span> вопросов</div>
+      <div class="badge"><span id="totalBadge">0</span> otázok</div>
     </header>
 
-    <section class="toolbar" aria-label="Фильтры">
-      <input id="search" placeholder="Поиск: Newton, Simpson, binomické, E(X)..." />
+    <section class="toolbar" aria-label="Filtre">
+      <input id="search" placeholder="Hľadať: Newton, Simpson, binomické, E(X)..." />
       <select id="topicFilter"></select>
       <select id="sourceFilter"></select>
       <select id="typeFilter">
-        <option value="all">Все типы</option>
-        <option value="fill">Вписывание</option>
-        <option value="choice">Выбор ответа</option>
+        <option value="all">Všetky typy</option>
+        <option value="fill">Dopĺňanie</option>
+        <option value="choice">Výber odpovede</option>
       </select>
-      <button class="ghost" id="shuffleBtn">Перемешать</button>
-      <button class="ghost" id="resetBtn">Сброс</button>
+      <button class="ghost" id="shuffleBtn">Zamiešať</button>
+      <button class="ghost" id="resetBtn">Resetovať</button>
     </section>
 
     <nav class="tabs">
-      <button class="tab active" data-mode="cards">Карточки</button>
-      <button class="tab" data-mode="practice">Вписывание</button>
-      <button class="tab" data-mode="list">Список</button>
+      <button class="tab active" data-mode="cards">Kartičky</button>
+      <button class="tab" data-mode="practice">Dopĺňanie</button>
+      <button class="tab" data-mode="list">Zoznam</button>
     </nav>
 
     <section class="stats">
-      <div class="stat"><b id="shownStat">0</b><span>показано</span></div>
-      <div class="stat"><b id="knownStat">0</b><span>знаю</span></div>
-      <div class="stat"><b id="repeatStat">0</b><span>повторить</span></div>
-      <div class="stat"><b id="currentStat">0/0</b><span>текущий</span></div>
+      <div class="stat"><b id="shownStat">0</b><span>zobrazené</span></div>
+      <div class="stat"><b id="knownStat">0</b><span>viem</span></div>
+      <div class="stat"><b id="repeatStat">0</b><span>zopakovať</span></div>
+      <div class="stat"><b id="currentStat">0/0</b><span>aktuálna</span></div>
     </section>
 
     <main id="cardsMode" class="cardShell">
@@ -51,12 +51,12 @@
         <div id="cardAnswer" class="answerBox hide"></div>
       </section>
       <aside class="side">
-        <h3>Как тренить</h3>
-        <p class="small">1) Прочитай словацкий вопрос. Если есть варианты — они видны сразу. 2) Вспомни ответ. 3) Нажми «Показать»: правильные варианты подсветятся. 4) Отметь «Знаю» или «Повторить».</p>
+        <h3>Ako trénovať</h3>
+        <p class="small">1) Prečítaj si slovenskú otázku. Ak sú možnosti, zobrazia sa hneď. 2) Spomeň si na odpoveď. 3) Klikni „Zobraziť“: správne možnosti sa zvýraznia. 4) Označ „Viem“ alebo „Zopakovať“.</p>
         <div class="progress"><div class="bar" id="progressBar"></div></div>
-        <div class="row"><button id="prevBtn">← Назад</button><button class="primary" id="flipBtn">Показать</button><button id="nextBtn">Дальше →</button></div>
-        <div class="row"><button class="good" id="knownBtn">Знаю</button><button class="bad" id="repeatBtn">Повторить</button></div>
-        <p class="small keys">Клавиши: <span class="kbd">←</span>/<span class="kbd">→</span>, <span class="kbd">Space</span>.</p>
+        <div class="row"><button id="prevBtn">← Späť</button><button class="primary" id="flipBtn">Zobraziť</button><button id="nextBtn">Ďalej →</button></div>
+        <div class="row"><button class="good" id="knownBtn">Viem</button><button class="bad" id="repeatBtn">Zopakovať</button></div>
+        <p class="small keys">Klávesy: <span class="kbd">←</span>/<span class="kbd">→</span>, <span class="kbd">Space</span>.</p>
       </aside>
     </main>
 
@@ -65,10 +65,10 @@
         <div class="meta" id="practiceMeta"></div>
         <h2 id="practiceQuestion" class="question"></h2>
         <div id="practiceInputWrap">
-          <textarea id="answerInput" rows="4" placeholder="Впиши формулу/ответ тут. Например: F(x2)-F(x1)"></textarea>
+          <textarea id="answerInput" rows="4" placeholder="Sem vpíš vzorec/odpoveď. Napr.: F(x2)-F(x1)"></textarea>
         </div>
         <div id="practiceOptions" class="options hide"></div>
-        <div class="row"><button id="practicePrev">← Назад</button><button class="primary" id="checkBtn">Проверить</button><button id="revealBtn">Показать</button><button id="practiceNext">Дальше →</button></div>
+        <div class="row"><button id="practicePrev">← Späť</button><button class="primary" id="checkBtn">Skontrolovať</button><button id="revealBtn">Zobraziť</button><button id="practiceNext">Ďalej →</button></div>
         <div id="practiceResult" class="answerBox hide"></div>
       </section>
     </main>
@@ -76,10 +76,10 @@
     <main id="listMode" class="hide"><div id="list" class="list"></div></main>
 
     <footer>
-      Автономный статический сайт. Автопроверка формул мягкая: если записал эквивалентно, но сайт не угадал — смотри правильный ответ и жми «Знаю». Фото местами мыльные, поэтому спорные места помечены объяснениями.
+      Autonómny statický web. Automatická kontrola vzorcov je mäkká: ak si to zapísal ekvivalentne, ale web to nerozpoznal, pozri správnu odpoveď a klikni „Viem“. Fotky sú miestami rozmazané, preto sú sporné miesta označené vysvetleniami.
     </footer>
   </div>
-  <script src="data/questions.js?v=2"></script>
-  <script src="src/app.js?v=2"></script>
+  <script src="data/questions.js?v=4"></script>
+  <script src="src/app.js?v=3"></script>
 </body>
 </html>

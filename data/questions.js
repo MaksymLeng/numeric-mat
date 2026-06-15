@@ -1016,5 +1016,365 @@ window.QUESTIONS = [
       ]
     ],
     "explain": "Rovnicu možno chápať ako priesečníky priamky ax+b a exponenciály c·eˣ. Priamka a exponenciála sa môžu nepretínať, dotýkať sa alebo pretínať v dvoch bodoch."
+  },
+  {
+    "id": "foto-59-simple-iteration-stop-test",
+    "type": "fill",
+    "source": "Foto 59 Q1",
+    "topic": "Numerické metódy",
+    "question": "„Stop test“ pri použití metódy prostej iterácie, ak λ je koeficient kontrakcie, je ...",
+    "answer": "(λ/(1−λ))·|xₖ−xₖ₋₁| ≤ ε",
+    "aliases": [
+      "lambda/(1-lambda)*abs(xk-xk-1)<=eps",
+      "|x_k-x_{k-1}| <= ((1-lambda)/lambda)*epsilon",
+      "rho(x_k,x_{k-1}) <= ((1-lambda)/lambda)*epsilon",
+      "q/(1-q)*abs(xk-xk-1)<=epsilon"
+    ],
+    "contains": [
+      [
+        "lambda",
+        "1-lambda",
+        "eps"
+      ],
+      [
+        "q",
+        "1-q",
+        "eps"
+      ]
+    ],
+    "explain": "Aposteriórny odhad chyby pri kontrakcii je |x*−xₖ| ≤ (λ/(1−λ))|xₖ−xₖ₋₁|. Iteráciu zastavíme, keď je tento odhad najviac ε."
+  },
+  {
+    "id": "foto-59-trapezoid-division-count",
+    "type": "fill",
+    "source": "Foto 59 Q2",
+    "topic": "Numerické metódy",
+    "question": "Ak pri výpočte určitého integrálu lichobežníkovou metódou je určená presnosť ε, potom pre počet delení intervalu (a,b) platí n ≥ ...",
+    "answer": "n ≥ √((b−a)³M₂/(12ε)), kde M₂=max|f″(x)|",
+    "aliases": [
+      "n>=sqrt((b-a)^3*M2/(12*epsilon))",
+      "n >= odmocnina((b-a)^3 max|f''| / (12 eps))",
+      "sqrt(M2*(b-a)^3/(12 eps))"
+    ],
+    "contains": [
+      [
+        "n",
+        "sqrt",
+        "b-a",
+        "3",
+        "12",
+        "eps"
+      ],
+      [
+        "n",
+        "m2",
+        "b-a",
+        "12"
+      ]
+    ],
+    "explain": "Zo vzťahu |R_T| ≤ M₂(b−a)³/(12n²) požadujeme chybu ≤ ε, preto n musí byť aspoň uvedená odmocnina."
+  },
+  {
+    "id": "foto-59-independent-events",
+    "type": "fill",
+    "source": "Foto 59 Q3",
+    "topic": "Pravdepodobnosť",
+    "question": "Nech A, B sú nezávislé javy. Potom P(A∩B)=..., P(A∪B)=...",
+    "answer": "P(A∩B)=P(A)P(B); P(A∪B)=P(A)+P(B)−P(A)P(B)",
+    "aliases": [
+      "P(A∩B)=P(A)*P(B), P(A∪B)=P(A)+P(B)-P(A)*P(B)",
+      "P(A prienik B)=P(A)P(B); P(A zjednotenie B)=P(A)+P(B)-P(A)P(B)"
+    ],
+    "contains": [
+      [
+        "p(a)",
+        "p(b)",
+        "-p(a)*p(b)"
+      ],
+      [
+        "p(a)",
+        "p(b)",
+        "p(a)p(b)"
+      ]
+    ],
+    "explain": "Pri nezávislých javoch sa prienik násobí. Zjednotenie dostaneme všeobecným vzťahom P(A∪B)=P(A)+P(B)−P(A∩B)."
+  },
+  {
+    "id": "foto-59-density-probability-interval",
+    "type": "fill",
+    "source": "Foto 59 Q4",
+    "topic": "Náhodné premenné",
+    "question": "Doplňte vzťah medzi pravdepodobnosťou a hustotou pravdepodobnosti pre spojitú náhodnú premennú: P(x₁ < X ≤ x₂)=...",
+    "answer": "∫_{x₁}^{x₂} f(x)dx",
+    "aliases": [
+      "integral from x1 to x2 f(x) dx",
+      "∫_{x1}^{x2} f(x) dx",
+      "int x1 x2 f(x)dx"
+    ],
+    "contains": [
+      [
+        "∫",
+        "x1",
+        "x2",
+        "f(x)"
+      ],
+      [
+        "integral",
+        "x1",
+        "x2",
+        "f(x)"
+      ]
+    ],
+    "explain": "Pre spojitú premennú je pravdepodobnosť intervalu plocha pod hustotou na tomto intervale."
+  },
+  {
+    "id": "foto-59-cdf-density-derivative",
+    "type": "fill",
+    "source": "Foto 59 Q5",
+    "topic": "Náhodné premenné",
+    "question": "Vzťah medzi distribučnou funkciou a hustotou pravdepodobnosti spojitej náhodnej premennej je: f(x)=...",
+    "answer": "f(x)=F′(x)",
+    "aliases": [
+      "f(x)=F'(x)",
+      "derivácia F(x)",
+      "f(x)=dF(x)/dx"
+    ],
+    "contains": [
+      [
+        "deriv"
+      ],
+      [
+        "f(x)=f'"
+      ],
+      [
+        "df(x)/dx"
+      ]
+    ],
+    "explain": "Hustota pravdepodobnosti je derivácia distribučnej funkcie tam, kde existuje."
+  },
+  {
+    "id": "foto-59-discrete-mean",
+    "type": "fill",
+    "source": "Foto 59 Q6",
+    "topic": "Štatistika",
+    "question": "Stredná hodnota diskrétnej náhodnej premennej je definovaná vzťahom ...",
+    "answer": "E(X)=Σ xᵢpᵢ",
+    "aliases": [
+      "E(X)=sum xi*pi",
+      "E(X)=Σ xi pi",
+      "E(X)=Σxipi"
+    ],
+    "contains": [
+      [
+        "e(x)",
+        "Σ",
+        "x",
+        "p"
+      ],
+      [
+        "e(x)",
+        "sum",
+        "x",
+        "p"
+      ]
+    ],
+    "explain": "Pri diskrétnej premennej sčítame všetky hodnoty xᵢ násobené ich pravdepodobnosťami pᵢ."
+  },
+  {
+    "id": "foto-59-continuous-variance",
+    "type": "fill",
+    "source": "Foto 59 Q7",
+    "topic": "Štatistika",
+    "question": "Disperzia (rozptyl) spojitej náhodnej premennej je definovaná vzťahom ...",
+    "answer": "D(X)=∫_{−∞}^{∞}(x−E(X))²f(x)dx = E(X²)−[E(X)]²",
+    "aliases": [
+      "D(X)=integral (x-E(X))^2 f(x) dx",
+      "D(X)=E(X^2)-[E(X)]^2",
+      "E(X^2)-E(X)^2"
+    ],
+    "contains": [
+      [
+        "d(x)",
+        "∫",
+        "x-e(x)",
+        "2",
+        "f(x)"
+      ],
+      [
+        "e(x^2)",
+        "e(x)",
+        "2"
+      ]
+    ],
+    "explain": "Rozptyl je stredná hodnota štvorca odchýlky od strednej hodnoty; ekvivalentne E(X²)−[E(X)]²."
+  },
+  {
+    "id": "foto-59-binomial-pmf",
+    "type": "fill",
+    "source": "Foto 59 Q8",
+    "topic": "Rozdelenia",
+    "question": "Pravdepodobnostná funkcia pri binomickom rozdelení je f(x)=P(X=x)=...",
+    "answer": "C(n,x)pˣqⁿ⁻ˣ = C(n,x)pˣ(1−p)ⁿ⁻ˣ",
+    "aliases": [
+      "binom(n,x)p^x(1-p)^(n-x)",
+      "C(n,x)p^x q^(n-x)",
+      "n choose x p^x q^(n-x)"
+    ],
+    "contains": [
+      [
+        "p^x",
+        "q",
+        "n-x"
+      ],
+      [
+        "p^x",
+        "1-p",
+        "n-x"
+      ],
+      [
+        "n",
+        "x",
+        "p",
+        "n-x"
+      ]
+    ],
+    "explain": "Binomické rozdelenie dáva pravdepodobnosť presne x úspechov v n nezávislých pokusoch. Platí q=1−p."
+  },
+  {
+    "id": "foto-59-standard-normal-cdf-symmetry",
+    "type": "fill",
+    "source": "Foto 59 Q9",
+    "topic": "Rozdelenia",
+    "question": "Pre distribučnú funkciu náhodnej premennej s normovaným normálnym rozdelením platí Φ(−g)=...",
+    "answer": "Φ(−g)=1−Φ(g)",
+    "aliases": [
+      "Phi(-g)=1-Phi(g)",
+      "Φ(-g)=1-Φ(g)",
+      "1−Φ(g)"
+    ],
+    "contains": [
+      [
+        "1",
+        "phi(g)"
+      ],
+      [
+        "1",
+        "Φ(g)"
+      ]
+    ],
+    "explain": "Distribučná funkcia štandardného normálneho rozdelenia má symetriu Φ(−g)=1−Φ(g)."
+  },
+  {
+    "id": "foto-59-frequency-mean",
+    "type": "fill",
+    "source": "Foto 59 Q10",
+    "topic": "Štatistika",
+    "question": "Výberový priemer pri triedení početností vypočítame podľa vzťahu ...",
+    "answer": "x̄=(1/n)Σ nᵢxᵢ",
+    "aliases": [
+      "xbar=sum ni xi / n",
+      "x̄=Σnixi/n",
+      "x priemer = 1/n sum ni xi"
+    ],
+    "contains": [
+      [
+        "Σ",
+        "n",
+        "x",
+        "/n"
+      ],
+      [
+        "sum",
+        "ni",
+        "xi",
+        "n"
+      ]
+    ],
+    "explain": "Pri triedení početností sa každá hodnota xᵢ váži početnosťou nᵢ a delí celkovým počtom pozorovaní n."
+  },
+  {
+    "id": "foto-60-same-sign-roots-mcq",
+    "type": "choice",
+    "source": "Foto 60 Q1",
+    "topic": "Numerické metódy",
+    "question": "Ak f(x) je funkcia spojitá na intervale (a,b) a platí f(a)·f(b)>0, potom musí platiť:",
+    "options": [
+      "rovnica f(x)=0 nemá riešenie v intervale (a,b)",
+      "rovnica f(x)=0 má práve jedno riešenie v intervale (a,b)",
+      "rovnica f(x)=0 môže mať len párny počet koreňov v intervale (a,b)",
+      "rovnica f(x)=0 môže mať len nepárny počet koreňov v intervale (a,b)"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Testová poučka: rovnaké znamienka na krajoch intervalu znamenajú párny alebo nulový počet prechodov cez os. Preto sa vyberá možnosť s párnym počtom koreňov."
+  },
+  {
+    "id": "foto-60-ordered-k-tuples-with-repetition",
+    "type": "choice",
+    "source": "Foto 60 Q2",
+    "topic": "Kombinatorika",
+    "question": "Počet usporiadaných k-tíc z n-prvkovej množiny, pričom prvky sa môžu opakovať, sa rovná:",
+    "options": [
+      "nᵏ",
+      "n·k",
+      "kⁿ",
+      "C(n,k)"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Na každú z k pozícií môžeme vybrať ľubovoľný z n prvkov, preto je počet možností n·n·...·n = nᵏ."
+  },
+  {
+    "id": "foto-60-bayes-formula-mcq",
+    "type": "choice",
+    "source": "Foto 60 Q3",
+    "topic": "Pravdepodobnosť",
+    "question": "Nech H₁,H₂,...,Hₙ je úplný systém nezlučiteľných javov (hypotézy) a nech A je taký jav, že P(A)≠0. Potom platí:",
+    "options": [
+      "P(A|Hₖ)=P(Hₖ)P(A|Hₖ)/P(A)",
+      "P(Hₖ|A)=P(Hₖ)P(A|Hₖ)/P(A)",
+      "P(A)=P(H₁|A)P(H₁)+P(H₂|A)P(H₂)+...+P(Hₙ|A)P(Hₙ)",
+      "P(Hₖ|A)=P(Hₖ)P(A|Hₖ)/P(Hₖ)"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Bayesov vzorec pre úplný systém hypotéz: P(Hₖ|A)=P(Hₖ)P(A|Hₖ)/P(A), kde P(A)=ΣP(Hᵢ)P(A|Hᵢ)."
+  },
+  {
+    "id": "foto-60-continuous-variable-point-probability",
+    "type": "choice",
+    "source": "Foto 60 Q4",
+    "topic": "Náhodné premenné",
+    "question": "Pre spojitú náhodnú premennú X a konštantu a platí:",
+    "options": [
+      "P(X=a)>0",
+      "P(X=a)=0",
+      "P(X=a)=1",
+      "P(X=a)∈(0,1)"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Pri spojitej náhodnej premennej má každý jednotlivý bod nulovú pravdepodobnosť."
+  },
+  {
+    "id": "foto-60-newton-iteration-mcq",
+    "type": "choice",
+    "source": "Foto 60 Q5",
+    "topic": "Numerické metódy",
+    "question": "Iteračný vzťah pri riešení rovnice f(x)=0 Newtonovou metódou je:",
+    "options": [
+      "xₙ₊₁=xₙ+f′(xₙ)/f(xₙ)",
+      "xₙ₊₁=xₙ−f(xₙ)/f′(xₙ)",
+      "xₙ₊₁=xₙ+f(xₙ)/f′(xₙ)",
+      "xₙ₊₁=xₙ−f′(xₙ)/f(xₙ)"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Newtonova metóda používa dotyčnicu: xₙ₊₁=xₙ−f(xₙ)/f′(xₙ)."
   }
 ];
